@@ -1,0 +1,47 @@
+# EmDia
+
+Aplicativo de autocuidado em React Native (Expo) para registrar o consumo diário de água e os remédios do dia.
+
+> **Aviso:** Dados fictícios. O EmDia não recomenda remédios, doses nem metas; apenas registra o que você informa.
+
+## Versão do Expo SDK
+
+- **Expo SDK:** 58 (`expo ~58.1.1`)
+- **React Native:** `0.88.1`
+- **Navegação:** Expo Router (barra inferior com 3 abas)
+- **Ícones:** `lucide-react-native` + `react-native-svg`
+- **Persistência local:** `@react-native-async-storage/async-storage`
+
+## Até onde foi feito (Base + Tela Principal)
+
+- [x] Configuração inicial do projeto no Expo SDK 58 e instalação das bibliotecas (`lucide-react-native`, `react-native-svg`, `@react-native-async-storage/async-storage`, `@expo-google-fonts/inter`)
+- [x] Tema centralizado em `src/theme/theme.ts` (cores, espaçamentos, bordas e tipografia `Inter`)
+- [x] Tipos e contexto compartilhado (`src/types/emdia.ts` e `src/context/EmDiaContext.tsx`) com os dados iniciais de teste do guia
+- [x] Navegação por abas em `src/app/(tabs)/_layout.tsx` (`Início`, `Água` e `Remédios`) seguindo o visual do Figma
+- [x] Componentes base reutilizáveis: `PrimaryButton`, `WaterCard` e `MedicineItem`
+- [x] **Tela Início** (`src/app/(tabs)/index.tsx`) funcional com cabeçalho (`EmDia`, data, saudação `Olá, Marina`), cartão `Água de hoje`, seção `Próximo remédio` e rodapé
+
+## O que falta fazer (Divisão para 5 integrantes)
+
+1. **Integrante 1 (Concluído):** Base do projeto, tema, navegação por abas, componentes iniciais e tela **Início**.
+2. **Integrante 2:** Tela **Água** (`src/app/(tabs)/agua.tsx`) — total do dia em destaque, meta, percentual e botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`).
+3. **Integrante 3:** Componente `WaterLogItem` (`src/components/WaterLogItem.tsx`) + **Histórico de hoje** com `FlatList` (do mais recente ao mais antigo) e estado vazio na tela Água.
+4. **Integrante 4:** Tela **Remédios** (`src/app/(tabs)/remedios.tsx`) ordenada por horário, resumo (`Hoje · X de Y tomados`), botão `+ Adicionar remédio` e modal de cadastro (`src/app/add-medicine.tsx`).
+5. **Integrante 5:** Acabamento geral — revisar persistência offline (`AsyncStorage`) e reinício do dia, estados vazios, acessibilidade nos botões, testes no aparelho e atualização final do README com prints e vídeo.
+
+## Como executar
+
+```bash
+npm install
+npx expo start
+```
+
+Abra no **Expo Go** (compatível com SDK 58) ou em um emulador Android/iOS.
+
+## Integrantes
+
+- Integrante 1
+- Integrante 2
+- Integrante 3
+- Integrante 4
+- Integrante 5
