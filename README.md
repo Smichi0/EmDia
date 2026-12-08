@@ -27,7 +27,7 @@ Aplicativo de autocuidado em React Native (Expo) para registrar o consumo diári
 2. **Integrante 2:** Tela **Água** (`src/app/(tabs)/agua.tsx`) — total do dia em destaque, meta, percentual e botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`).
 3. **Integrante 3:** Componente `WaterLogItem` (`src/components/WaterLogItem.tsx`) + **Histórico de hoje** com `FlatList` (do mais recente ao mais antigo) e estado vazio na tela Água.
 4. **Integrante 4:** Tela **Remédios** (`src/app/(tabs)/remedios.tsx`) ordenada por horário, resumo (`Hoje · X de Y tomados`), botão `+ Adicionar remédio` e modal de cadastro (`src/app/add-medicine.tsx`).
-5. **Integrante 5:** Acabamento geral — revisar persistência offline (`AsyncStorage`) e reinício do dia, estados vazios, acessibilidade nos botões, testes no aparelho e atualização final do README com prints e vídeo.
+5. **Integrante 5:** Implementar no código o botão/fluxo de **Reiniciar dia** com confirmação (`Alert.alert` chamando `resetDay()` do `EmDiaContext`), adicionar feedback visual quando a meta de água/remédios do dia for concluída, revisar acessibilidade (`accessibilityLabel` / `accessibilityRole`) nos componentes e atualizar o `README.md` final com integrantes, prints e vídeo.
 
 ## Como executar
 
