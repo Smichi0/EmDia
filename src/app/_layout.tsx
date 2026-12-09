@@ -45,7 +45,13 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="(tabs)" />
-          {/* TODO (Integrante 4): registrar aqui a rota modal add-medicine */}
+          <Stack.Screen
+            name="add-medicine"
+            options={{
+              presentation: 'modal',
+              headerShown: false,
+            }}
+          />
         </Stack>
       </EmDiaProvider>
     </SafeAreaProvider>
