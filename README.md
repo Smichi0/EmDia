@@ -12,7 +12,7 @@ Aplicativo de autocuidado em React Native (Expo) para registrar o consumo diári
 - **Ícones:** `lucide-react-native` + `react-native-svg`
 - **Persistência local:** `@react-native-async-storage/async-storage`
 
-## Até onde foi feito (Base + Tela Principal + Remédios)
+## Até onde foi feito (Base + Início + Água parcial + Remédios)
 
 - [x] Configuração inicial do projeto no Expo SDK 58 e instalação das bibliotecas (`lucide-react-native`, `react-native-svg`, `@react-native-async-storage/async-storage`, `@expo-google-fonts/inter`)
 - [x] Tema centralizado em `src/theme/theme.ts` (cores, espaçamentos, bordas e tipografia `Inter`)
@@ -20,14 +20,15 @@ Aplicativo de autocuidado em React Native (Expo) para registrar o consumo diári
 - [x] Navegação por abas em `src/app/(tabs)/_layout.tsx` (`Início`, `Água` e `Remédios`) seguindo o visual do Figma
 - [x] Componentes base reutilizáveis: `PrimaryButton`, `WaterCard` e `MedicineItem`
 - [x] **Tela Início** (`src/app/(tabs)/index.tsx`) funcional com cabeçalho (`EmDia`, data, saudação `Olá, Marina`), cartão `Água de hoje`, seção `Próximo remédio` e rodapé
+- [x] **Tela Água (parte 1)** (`src/app/(tabs)/agua.tsx`) com cabeçalho, resumo numérico do dia (`total`, `meta`, `percentual`) e botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`)
 - [x] **Tela Remédios** (`src/app/(tabs)/remedios.tsx`) funcional com resumo (`Hoje · X de Y tomados`), `FlatList` ordenada por horário, marcação como tomado, estado vazio, botão `Adicionar remédio` e aviso legal
 - [x] **Modal de cadastro de remédio** (`src/app/add-medicine.tsx`) registrado no `Stack` raiz (`src/app/_layout.tsx`) com campos de nome, dose e horário (`HH:MM`), validação e integração com `addMedicine()` do `EmDiaContext`
 
 ## O que falta fazer (Divisão para 5 integrantes)
 
 1. **Integrante 1 (Concluído):** Base do projeto, tema, navegação por abas, componentes iniciais e tela **Início**.
-2. **Integrante 2:** Tela **Água** (`src/app/(tabs)/agua.tsx`) — total do dia em destaque, meta, percentual e botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`).
-3. **Integrante 3:** Componente `WaterLogItem` (`src/components/WaterLogItem.tsx`) + **Histórico de hoje** com `FlatList` (do mais recente ao mais antigo) e estado vazio na tela Água.
+2. **Integrante 2 (Concluído):** Tela **Água** (`src/app/(tabs)/agua.tsx`) — total do dia em destaque, meta, percentual e botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`).
+3. **Integrante 3:** Componente `WaterLogItem` (`src/components/WaterLogItem.tsx`) + **Histórico de hoje** com `FlatList` (do mais recente ao mais antigo), contador de registros e estado vazio na tela Água (`src/app/(tabs)/agua.tsx`).
 4. **Integrante 4 (Concluído):** Tela **Remédios** (`src/app/(tabs)/remedios.tsx`) ordenada por horário, resumo (`Hoje · X de Y tomados`), botão `Adicionar remédio`, rota modal registrada em `src/app/_layout.tsx` e modal de cadastro (`src/app/add-medicine.tsx`).
 5. **Integrante 5:** Implementar no código o botão/fluxo de **Reiniciar dia** com confirmação (`Alert.alert` chamando `resetDay()` do `EmDiaContext`), adicionar feedback visual quando a meta de água/remédios do dia for concluída, revisar acessibilidade (`accessibilityLabel` / `accessibilityRole`) nos componentes e atualizar o `README.md` final com integrantes, prints e vídeo.
 
