@@ -1,26 +1,94 @@
-import { Droplet } from 'lucide-react-native';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { formatMl, useEmDia } from '@/context/EmDiaContext';
 import { colors, fontFamily, radius, spacing } from '@/theme/theme';
 
+const WATER_AMOUNTS = [200, 300, 500] as const;
+
 export default function AguaScreen() {
+  const { isReady, waterTotalMl, waterGoalMl, waterPercentage, addWater } =
+    useEmDia();
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
-      <View style={styles.container}>
-        <Text style={styles.title}>Água</Text>
-        <Text style={styles.subtitle}>Sua hidratação, no seu ritmo.</Text>
-
-        <View style={styles.placeholderCard}>
-          <Droplet size={28} color={colors.bluePrimary} strokeWidth={2} />
-          <Text style={styles.placeholderTitle}>Em desenvolvimento</Text>
-          <Text style={styles.placeholderText}>
-            Aqui entrarão o resumo numérico, os atalhos (+200 ml, +300 ml, +500
-            ml) e o histórico de hoje.
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <Text style={styles.title} accessibilityRole="header">
+            Água
           </Text>
+          <Text style={styles.subtitle}>Sua hidratação, no seu ritmo.</Text>
         </View>
-      </View>
+
+        <View
+          style={styles.summary}
+          accessible
+          accessibilityRole="progressbar"
+          accessibilityLabel={
+            isReady ? 'Consumo de água de hoje' : 'Carregando consumo de água'
+          }
+          accessibilityState={{ busy: !isReady }}
+          accessibilityLiveRegion="polite"
+          accessibilityValue={
+            isReady
+              ? {
+                  min: 0,
+                  max: 100,
+                  now: waterPercentage,
+                  text: `${formatMl(waterTotalMl)} de ${formatMl(waterGoalMl)} mililitros, ${waterPercentage}% da meta`,
+                }
+              : undefined
+          }
+        >
+          {isReady ? (
+            <>
+              <Text style={styles.total}>{formatMl(waterTotalMl)} ml</Text>
+              <Text style={styles.goal}>de {formatMl(waterGoalMl)} ml</Text>
+              <Text style={styles.percentage}>{waterPercentage}% da meta</Text>
+            </>
+          ) : (
+            <ActivityIndicator color={colors.bluePrimary} />
+          )}
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle} accessibilityRole="header">
+            Registrar água
+          </Text>
+          <View style={styles.shortcutRow}>
+            {WATER_AMOUNTS.map((amountMl) => (
+              <Pressable
+                key={amountMl}
+                onPress={() => addWater(amountMl)}
+                disabled={!isReady}
+                accessibilityRole="button"
+                accessibilityLabel={`Registrar ${amountMl} mililitros de água`}
+                accessibilityState={{ disabled: !isReady }}
+                style={({ pressed }) => [
+                  styles.shortcutButton,
+                  pressed && styles.shortcutPressed,
+                  !isReady && styles.shortcutDisabled,
+                ]}
+              >
+                <Text style={styles.shortcutLabel}>+{amountMl} ml</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+
+        {/* Integrante 3: adicionar o histórico de hoje com FlatList. */}
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -30,10 +98,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  container: {
-    flex: 1,
+  content: {
     padding: spacing.xl,
-    gap: spacing.md,
+    gap: spacing.xxl,
+  },
+  header: {
+    gap: spacing.sm,
   },
   title: {
     fontFamily: fontFamily.bold,
@@ -45,24 +115,63 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.textSecondary,
   },
-  placeholderCard: {
-    marginTop: spacing.lg,
-    backgroundColor: colors.blueLight,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
+  summary: {
     alignItems: 'center',
-    gap: spacing.sm,
+    justifyContent: 'center',
+    minHeight: 112,
+    paddingVertical: spacing.lg,
+    gap: spacing.xs,
   },
-  placeholderTitle: {
+  total: {
+    fontFamily: fontFamily.semiBold,
+    fontSize: 32,
+    color: colors.bluePrimary,
+    textAlign: 'center',
+  },
+  goal: {
+    fontFamily: fontFamily.regular,
+    fontSize: 13,
+    color: colors.textSecondary,
+    textAlign: 'center',
+  },
+  percentage: {
+    fontFamily: fontFamily.regular,
+    fontSize: 13,
+    color: colors.bluePrimary,
+    textAlign: 'center',
+  },
+  section: {
+    gap: spacing.md,
+  },
+  sectionTitle: {
     fontFamily: fontFamily.semiBold,
     fontSize: 16,
     color: colors.textPrimary,
   },
-  placeholderText: {
-    fontFamily: fontFamily.regular,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.textSecondary,
+  shortcutRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  shortcutButton: {
+    flex: 1,
+    minHeight: 48,
+    backgroundColor: colors.blueLight,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.xs,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  shortcutPressed: {
+    backgroundColor: colors.blueTrack,
+  },
+  shortcutDisabled: {
+    opacity: 0.55,
+  },
+  shortcutLabel: {
+    fontFamily: fontFamily.semiBold,
+    fontSize: 15,
+    color: colors.bluePrimary,
     textAlign: 'center',
   },
 });
