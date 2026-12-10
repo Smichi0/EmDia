@@ -1,51 +1,67 @@
 # EmDia
 
-Aplicativo de autocuidado em React Native (Expo) para registrar o consumo diário de água e os remédios do dia.
+Aplicativo de autocuidado desenvolvido em React Native com Expo para registrar o consumo diário de água e os remédios do dia, seguindo a proposta *"um cuidado de cada vez"*.
 
-> **Aviso:** Dados fictícios. O EmDia não recomenda remédios, doses nem metas; apenas registra o que você informa.
+> **Aviso:** Os dados usados no aplicativo são fictícios. O EmDia não recomenda remédios, doses nem metas; apenas registra o que a pessoa informa.
 
-## Versão do Expo SDK
+## Funcionalidades
+
+- **Início:** exibe a saudação do dia com a data atual, o cartão de consumo de água (`Água de hoje` com barra de progresso e quanto falta para a meta), o próximo remédio pendente com ação rápida de marcação e o botão para reiniciar o dia com confirmação.
+- **Água:** mostra o total consumido no dia em destaque, a meta diária (`2.000 ml`), o percentual atingido (com destaque ao completar 100%), atalhos rápidos (`+200 ml`, `+300 ml` e `+500 ml`) e o histórico de registros de hoje ordenado do mais recente ao mais antigo.
+- **Remédios:** apresenta o resumo diário (`Hoje · X de Y tomados`), lista ordenada por horário diferenciando itens pendentes e tomados, além do botão para abrir o modal de cadastro de novos remédios (nome, dose/quantidade e horário `HH:MM`).
+- **Persistência offline:** os registros de água e remédios são salvos localmente no dispositivo com `AsyncStorage`, permitindo o uso sem conexão com a internet.
+
+## Tecnologias e versão do Expo SDK
 
 - **Expo SDK:** 58 (`expo ~58.1.1`)
-- **React Native:** `0.88.1`
-- **Navegação:** Expo Router (barra inferior com 3 abas)
-- **Ícones:** `lucide-react-native` + `react-native-svg`
+- **React Native:** `0.88.1` (`react 19.3.0`)
+- **Linguagem:** TypeScript
+- **Navegação:** Expo Router (abas inferiores e modal)
+- **Ícones:** `lucide-react-native` com `react-native-svg`
+- **Tipografia:** `@expo-google-fonts/inter`
 - **Persistência local:** `@react-native-async-storage/async-storage`
 
-## Até onde foi feito (Base + Início + Água + Remédios)
+## Estrutura do projeto
 
-- [x] Configuração inicial do projeto no Expo SDK 58 e instalação das bibliotecas (`lucide-react-native`, `react-native-svg`, `@react-native-async-storage/async-storage`, `@expo-google-fonts/inter`)
-- [x] Tema centralizado em `src/theme/theme.ts` (cores, espaçamentos, bordas e tipografia `Inter`)
-- [x] Tipos e contexto compartilhado (`src/types/emdia.ts` e `src/context/EmDiaContext.tsx`) com os dados iniciais de teste do guia
-- [x] Navegação por abas em `src/app/(tabs)/_layout.tsx` (`Início`, `Água` e `Remédios`) seguindo o visual do Figma
-- [x] Componentes base reutilizáveis: `PrimaryButton`, `WaterCard`, `MedicineItem` e `WaterLogItem`
-- [x] **Tela Início** (`src/app/(tabs)/index.tsx`) funcional com cabeçalho (`EmDia`, data, saudação `Olá, Marina`), cartão `Água de hoje`, seção `Próximo remédio` e rodapé
-- [x] **Tela Água** (`src/app/(tabs)/agua.tsx`) com cabeçalho, resumo numérico do dia (`total`, `meta`, `percentual`), botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`) e **Histórico de hoje** com `FlatList`, contador de registros e estado vazio
-- [x] **Tela Remédios** (`src/app/(tabs)/remedios.tsx`) funcional com resumo (`Hoje · X de Y tomados`), `FlatList` ordenada por horário, marcação como tomado, estado vazio, botão `Adicionar remédio` e aviso legal
-- [x] **Modal de cadastro de remédio** (`src/app/add-medicine.tsx`) registrado no `Stack` raiz (`src/app/_layout.tsx`) com campos de nome, dose e horário (`HH:MM`), validação e integração com `addMedicine()` do `EmDiaContext`
-- [x] **Acabamento e acessibilidade**: botão/fluxo **Reiniciar dia** na tela Início com confirmação via `Alert.alert` chamando `resetDay()`, feedback visual de conclusão para meta diária de água (100%) e todos os remédios tomados, além da revisão de `accessibilityRole`, `accessibilityLabel`, `accessibilityHint` e estados vazios
-
-## O que falta fazer (Divisão para 5 integrantes)
-
-1. **Integrante 1 (Concluído):** Base do projeto, tema, navegação por abas, componentes iniciais e tela **Início**.
-2. **Integrante 2 (Concluído):** Tela **Água** (`src/app/(tabs)/agua.tsx`) — total do dia em destaque, meta, percentual e botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`).
-3. **Integrante 3 (Concluído):** Componente `WaterLogItem` (`src/components/WaterLogItem.tsx`) + **Histórico de hoje** com `FlatList` (do mais recente ao mais antigo), contador de registros e estado vazio na tela Água (`src/app/(tabs)/agua.tsx`).
-4. **Integrante 4 (Concluído):** Tela **Remédios** (`src/app/(tabs)/remedios.tsx`) ordenada por horário, resumo (`Hoje · X de Y tomados`), botão `Adicionar remédio`, rota modal registrada em `src/app/_layout.tsx` e modal de cadastro (`src/app/add-medicine.tsx`).
-5. **Integrante 5 (Concluído):** Botão/fluxo de **Reiniciar dia** na tela Início com confirmação (`Alert.alert` chamando `resetDay()` do `EmDiaContext`), feedback visual quando a meta de água (100%) e os remédios do dia forem concluídos, revisão de acessibilidade (`accessibilityRole`, `accessibilityLabel`, `accessibilityHint`) e estados vazios, e atualização do `README.md`.
-
-## Como executar
-
-```bash
-npm install
-npx expo start
+```text
+src/
+  app/
+    _layout.tsx          # Stack raiz, fontes Inter e EmDiaProvider
+    add-medicine.tsx     # Modal de cadastro de remédio
+    (tabs)/
+      _layout.tsx        # Barra inferior com as abas Início, Água e Remédios
+      index.tsx          # Tela Início
+      agua.tsx           # Tela Água
+      remedios.tsx       # Tela Remédios
+  components/
+    MedicineItem.tsx     # Card de remédio (Pendente / Tomado)
+    PrimaryButton.tsx    # Botão principal reutilizável
+    WaterCard.tsx        # Cartão de resumo de água
+    WaterLogItem.tsx     # Item do histórico de água
+  context/
+    EmDiaContext.tsx     # Estado compartilhado e persistência com AsyncStorage
+  theme/
+    theme.ts             # Cores, espaçamentos, bordas e fontes
+  types/
+    emdia.ts             # Tipagens TypeScript (WaterLog, Medicine, NewMedicineInput)
 ```
 
-Abra no **Expo Go** (compatível com SDK 58) ou em um emulador Android/iOS.
+## Como rodar o projeto
+
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Inicie o servidor do Expo:
+   ```bash
+   npx expo start
+   ```
+3. Abra no **Expo Go** (compatível com **SDK 58**) no celular ou em um emulador Android/iOS.
 
 ## Integrantes
 
-- Integrante 1
-- Integrante 2
-- Integrante 3
-- Integrante 4
-- Integrante 5: Thalys (`thalys1207`)
+- Samir Bezerra (`Smichi0`)
+- Diogo Neto (`Diogo-Neto`)
+- Wesley Moreira (`Wesley633-dev`)
+- Gerardo Gomes (`Gerardogomes`)
+- Thalys (`thalys1207`)
