@@ -23,6 +23,7 @@ Aplicativo de autocuidado em React Native (Expo) para registrar o consumo diári
 - [x] **Tela Água (parte 1)** (`src/app/(tabs)/agua.tsx`) com cabeçalho, resumo numérico do dia (`total`, `meta`, `percentual`) e botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`)
 - [x] **Tela Remédios** (`src/app/(tabs)/remedios.tsx`) funcional com resumo (`Hoje · X de Y tomados`), `FlatList` ordenada por horário, marcação como tomado, estado vazio, botão `Adicionar remédio` e aviso legal
 - [x] **Modal de cadastro de remédio** (`src/app/add-medicine.tsx`) registrado no `Stack` raiz (`src/app/_layout.tsx`) com campos de nome, dose e horário (`HH:MM`), validação e integração com `addMedicine()` do `EmDiaContext`
+- [x] **Acabamento e acessibilidade**: botão/fluxo **Reiniciar dia** na tela Início com confirmação via `Alert.alert` chamando `resetDay()`, feedback visual de conclusão para meta diária de água (100%) e todos os remédios tomados, além da revisão de `accessibilityRole`, `accessibilityLabel`, `accessibilityHint` e estados vazios
 
 ## O que falta fazer (Divisão para 5 integrantes)
 
@@ -30,7 +31,7 @@ Aplicativo de autocuidado em React Native (Expo) para registrar o consumo diári
 2. **Integrante 2 (Concluído):** Tela **Água** (`src/app/(tabs)/agua.tsx`) — total do dia em destaque, meta, percentual e botões de atalho (`+200 ml`, `+300 ml`, `+500 ml`).
 3. **Integrante 3:** Componente `WaterLogItem` (`src/components/WaterLogItem.tsx`) + **Histórico de hoje** com `FlatList` (do mais recente ao mais antigo), contador de registros e estado vazio na tela Água (`src/app/(tabs)/agua.tsx`).
 4. **Integrante 4 (Concluído):** Tela **Remédios** (`src/app/(tabs)/remedios.tsx`) ordenada por horário, resumo (`Hoje · X de Y tomados`), botão `Adicionar remédio`, rota modal registrada em `src/app/_layout.tsx` e modal de cadastro (`src/app/add-medicine.tsx`).
-5. **Integrante 5:** Implementar no código o botão/fluxo de **Reiniciar dia** com confirmação (`Alert.alert` chamando `resetDay()` do `EmDiaContext`), adicionar feedback visual quando a meta de água/remédios do dia for concluída, revisar acessibilidade (`accessibilityLabel` / `accessibilityRole`) nos componentes e atualizar o `README.md` final com integrantes, prints e vídeo.
+5. **Integrante 5 (Concluído):** Botão/fluxo de **Reiniciar dia** na tela Início com confirmação (`Alert.alert` chamando `resetDay()` do `EmDiaContext`), feedback visual quando a meta de água (100%) e os remédios do dia forem concluídos, revisão de acessibilidade (`accessibilityRole`, `accessibilityLabel`, `accessibilityHint`) e estados vazios, e atualização do `README.md`.
 
 ## Como executar
 
@@ -47,4 +48,4 @@ Abra no **Expo Go** (compatível com SDK 58) ou em um emulador Android/iOS.
 - Integrante 2
 - Integrante 3
 - Integrante 4
-- Integrante 5
+- Integrante 5: Thalys (`thalys1207`)

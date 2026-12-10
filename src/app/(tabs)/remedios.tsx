@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Pill } from 'lucide-react-native';
+import { CheckCircle2, Pill } from 'lucide-react-native';
 import React, { useMemo } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -17,6 +17,9 @@ export default function RemediosScreen() {
     [medicines]
   );
 
+  const allMedicinesTaken =
+    sortedMedicines.length > 0 &&
+    takenMedicinesCount === sortedMedicines.length;
   const summaryText = `Hoje · ${takenMedicinesCount} de ${sortedMedicines.length} tomados`;
 
   return (
@@ -30,15 +33,53 @@ export default function RemediosScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
         ListHeaderComponent={
-          <View style={styles.header}>
-            <Text style={styles.title} accessibilityRole="header">
-              Remédios
-            </Text>
-            <Text style={styles.summary}>{summaryText}</Text>
+          <View style={styles.headerBlock}>
+            <View style={styles.header}>
+              <Text style={styles.title} accessibilityRole="header">
+                Remédios
+              </Text>
+              <Text
+                style={[
+                  styles.summary,
+                  allMedicinesTaken && styles.summaryCompleted,
+                ]}
+              >
+                {summaryText}
+              </Text>
+            </View>
+
+            {allMedicinesTaken && (
+              <View
+                style={styles.completedBanner}
+                accessible
+                accessibilityLiveRegion="polite"
+                accessibilityLabel="Todos os remédios de hoje foram tomados. Você concluiu todos os horários cadastrados para hoje."
+              >
+                <View style={styles.completedIconBox}>
+                  <CheckCircle2
+                    size={20}
+                    color={colors.greenPrimary}
+                    strokeWidth={2.2}
+                  />
+                </View>
+                <View style={styles.completedTextWrap}>
+                  <Text style={styles.completedTitle}>
+                    Todos os remédios tomados!
+                  </Text>
+                  <Text style={styles.completedSubtitle}>
+                    Você concluiu todos os horários cadastrados para hoje.
+                  </Text>
+                </View>
+              </View>
+            )}
           </View>
         }
         ListEmptyComponent={
-          <View style={styles.emptyCard}>
+          <View
+            style={styles.emptyCard}
+            accessible
+            accessibilityLabel="Nenhum remédio cadastrado. Toque em Adicionar remédio para registrar o primeiro horário do dia."
+          >
             <View style={styles.emptyIconBox}>
               <Pill size={22} color={colors.greenPrimary} strokeWidth={2} />
             </View>
@@ -57,6 +98,7 @@ export default function RemediosScreen() {
               variant="greenLight"
               onPress={() => router.push('/add-medicine')}
               accessibilityLabel="Adicionar novo remédio"
+              accessibilityHint="Abre o formulário para cadastrar um novo remédio"
             />
             <Text style={styles.disclaimer}>
               Dados fictícios. O EmDia não recomenda remédios ou doses; apenas
@@ -78,9 +120,12 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     gap: spacing.md,
   },
+  headerBlock: {
+    gap: spacing.md,
+    marginBottom: spacing.xs,
+  },
   header: {
     gap: spacing.xs,
-    marginBottom: spacing.xs,
   },
   title: {
     fontFamily: fontFamily.bold,
@@ -90,6 +135,41 @@ const styles = StyleSheet.create({
   summary: {
     fontFamily: fontFamily.regular,
     fontSize: 15,
+    color: colors.textSecondary,
+  },
+  summaryCompleted: {
+    fontFamily: fontFamily.semiBold,
+    color: colors.greenPrimary,
+  },
+  completedBanner: {
+    backgroundColor: colors.greenLight,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  completedIconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.md,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  completedTextWrap: {
+    flex: 1,
+    gap: 2,
+  },
+  completedTitle: {
+    fontFamily: fontFamily.semiBold,
+    fontSize: 15,
+    color: colors.textPrimary,
+  },
+  completedSubtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: 13,
+    lineHeight: 18,
     color: colors.textSecondary,
   },
   emptyCard: {

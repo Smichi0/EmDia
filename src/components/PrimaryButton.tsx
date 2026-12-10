@@ -19,6 +19,8 @@ interface PrimaryButtonProps {
   variant?: PrimaryButtonVariant;
   icon?: PrimaryButtonIcon;
   accessibilityLabel?: string;
+  accessibilityHint?: string;
+  disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -46,6 +48,8 @@ export function PrimaryButton({
   variant = 'blue',
   icon = 'none',
   accessibilityLabel,
+  accessibilityHint,
+  disabled = false,
   style,
 }: PrimaryButtonProps) {
   const palette = VARIANT_STYLES[variant];
@@ -53,12 +57,16 @@ export function PrimaryButton({
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? title}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={{ disabled }}
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: palette.backgroundColor },
         pressed && styles.pressed,
+        disabled && styles.disabled,
         style,
       ]}
     >
@@ -86,6 +94,9 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.85,
+  },
+  disabled: {
+    opacity: 0.55,
   },
   label: {
     fontFamily: fontFamily.semiBold,

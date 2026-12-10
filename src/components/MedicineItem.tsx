@@ -13,10 +13,15 @@ interface MedicineItemProps {
 
 export function MedicineItem({ medicine, onMarkTaken }: MedicineItemProps) {
   const isTaken = medicine.taken;
+  const statusLabel = isTaken ? 'Tomado' : 'Pendente';
 
   return (
     <View style={[styles.card, isTaken ? styles.cardTaken : styles.cardPending]}>
-      <View style={styles.topRow}>
+      <View
+        style={styles.topRow}
+        accessible
+        accessibilityLabel={`${medicine.name}, ${medicine.dosage}, às ${medicine.time}, ${statusLabel}`}
+      >
         <View style={styles.infoBlock}>
           <View style={styles.titleRow}>
             <Text style={styles.name}>{medicine.name}</Text>
@@ -32,7 +37,7 @@ export function MedicineItem({ medicine, onMarkTaken }: MedicineItemProps) {
                   isTaken ? styles.badgeTextTaken : styles.badgeTextPending,
                 ]}
               >
-                {isTaken ? 'Tomado' : 'Pendente'}
+                {statusLabel}
               </Text>
             </View>
           </View>
@@ -62,6 +67,7 @@ export function MedicineItem({ medicine, onMarkTaken }: MedicineItemProps) {
           variant="green"
           onPress={() => onMarkTaken(medicine.id)}
           accessibilityLabel={`Marcar ${medicine.name} das ${medicine.time} como tomado`}
+          accessibilityHint="Registra este remédio como tomado hoje"
         />
       )}
     </View>

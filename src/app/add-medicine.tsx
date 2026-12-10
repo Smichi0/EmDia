@@ -118,6 +118,7 @@ export default function AddMedicineModal() {
               onPress={() => router.back()}
               accessibilityRole="button"
               accessibilityLabel="Fechar tela de cadastro de remédio"
+              accessibilityHint="Fecha o formulário sem salvar alterações"
               hitSlop={8}
               style={({ pressed }) => [
                 styles.closeButton,
@@ -147,6 +148,7 @@ export default function AddMedicineModal() {
                   returnKeyType="next"
                   onSubmitEditing={() => dosageInputRef.current?.focus()}
                   accessibilityLabel="Nome do remédio"
+                  accessibilityHint="Digite o nome do remédio que deseja cadastrar"
                   style={styles.input}
                 />
               </View>
@@ -174,6 +176,7 @@ export default function AddMedicineModal() {
                   returnKeyType="next"
                   onSubmitEditing={() => timeInputRef.current?.focus()}
                   accessibilityLabel="Dose ou quantidade"
+                  accessibilityHint="Digite a dose ou quantidade do remédio"
                   style={styles.input}
                 />
               </View>
@@ -204,6 +207,7 @@ export default function AddMedicineModal() {
                   returnKeyType="done"
                   onSubmitEditing={handleSave}
                   accessibilityLabel="Horário do remédio"
+                  accessibilityHint="Digite o horário no formato 24 horas, como 14:00"
                   style={styles.input}
                 />
               </View>
@@ -225,12 +229,14 @@ export default function AddMedicineModal() {
               variant="green"
               onPress={handleSave}
               accessibilityLabel="Salvar remédio"
+              accessibilityHint="Valida os campos e adiciona o remédio à lista do dia"
             />
 
             <Pressable
               onPress={() => router.back()}
               accessibilityRole="button"
               accessibilityLabel="Cancelar cadastro e voltar"
+              accessibilityHint="Descarta o preenchimento e volta para a tela Remédios"
               style={({ pressed }) => [
                 styles.cancelButton,
                 pressed && styles.pressed,

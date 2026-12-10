@@ -74,6 +74,7 @@ function EmDiaTabBar({ state, emitter, navigateToTab }: TabBarProps) {
             accessibilityRole="tab"
             accessibilityState={{ selected: isFocused }}
             accessibilityLabel={`Aba ${config.label}`}
+            accessibilityHint={`Ir para a tela ${config.label}`}
             style={styles.tabButton}
           >
             <View

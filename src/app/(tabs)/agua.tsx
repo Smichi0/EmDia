@@ -1,3 +1,4 @@
+import { CheckCircle2 } from 'lucide-react-native';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -17,6 +18,8 @@ const WATER_AMOUNTS = [200, 300, 500] as const;
 export default function AguaScreen() {
   const { isReady, waterTotalMl, waterGoalMl, waterPercentage, addWater } =
     useEmDia();
+
+  const isGoalReached = waterGoalMl > 0 && waterPercentage >= 100;
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
@@ -46,16 +49,37 @@ export default function AguaScreen() {
                   min: 0,
                   max: 100,
                   now: waterPercentage,
-                  text: `${formatMl(waterTotalMl)} de ${formatMl(waterGoalMl)} mililitros, ${waterPercentage}% da meta`,
+                  text: isGoalReached
+                    ? `${formatMl(waterTotalMl)} de ${formatMl(waterGoalMl)} mililitros, 100% da meta, meta diária atingida`
+                    : `${formatMl(waterTotalMl)} de ${formatMl(waterGoalMl)} mililitros, ${waterPercentage}% da meta`,
                 }
               : undefined
           }
         >
           {isReady ? (
             <>
-              <Text style={styles.total}>{formatMl(waterTotalMl)} ml</Text>
+              <Text
+                style={[styles.total, isGoalReached && styles.totalCompleted]}
+              >
+                {formatMl(waterTotalMl)} ml
+              </Text>
               <Text style={styles.goal}>de {formatMl(waterGoalMl)} ml</Text>
-              <Text style={styles.percentage}>{waterPercentage}% da meta</Text>
+              {isGoalReached ? (
+                <View style={styles.goalReachedBadge}>
+                  <CheckCircle2
+                    size={15}
+                    color={colors.greenPrimary}
+                    strokeWidth={2.2}
+                  />
+                  <Text style={styles.goalReachedText}>
+                    Meta diária atingida · 100%
+                  </Text>
+                </View>
+              ) : (
+                <Text style={styles.percentage}>
+                  {waterPercentage}% da meta
+                </Text>
+              )}
             </>
           ) : (
             <ActivityIndicator color={colors.bluePrimary} />
@@ -74,6 +98,7 @@ export default function AguaScreen() {
                 disabled={!isReady}
                 accessibilityRole="button"
                 accessibilityLabel={`Registrar ${amountMl} mililitros de água`}
+                accessibilityHint="Adiciona esta quantidade ao consumo de água de hoje"
                 accessibilityState={{ disabled: !isReady }}
                 style={({ pressed }) => [
                   styles.shortcutButton,
@@ -128,6 +153,9 @@ const styles = StyleSheet.create({
     color: colors.bluePrimary,
     textAlign: 'center',
   },
+  totalCompleted: {
+    color: colors.greenPrimary,
+  },
   goal: {
     fontFamily: fontFamily.regular,
     fontSize: 13,
@@ -139,6 +167,22 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.bluePrimary,
     textAlign: 'center',
+  },
+  goalReachedBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: colors.greenLight,
+    borderRadius: radius.full,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 6,
+    marginTop: spacing.xs,
+  },
+  goalReachedText: {
+    fontFamily: fontFamily.semiBold,
+    fontSize: 13,
+    color: colors.greenPrimary,
   },
   section: {
     gap: spacing.md,
