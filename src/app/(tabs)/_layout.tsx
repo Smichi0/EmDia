@@ -10,6 +10,7 @@ type TabBarProps = Parameters<
   NonNullable<React.ComponentProps<typeof Tabs>['tabBar']>
 >[0];
 
+// Configuração dos nomes, cores e ícones das 3 abas da barra inferior.
 const TAB_CONFIG: Record<
   string,
   {
@@ -39,6 +40,7 @@ const TAB_CONFIG: Record<
   },
 };
 
+// Barra inferior personalizada com destaque em formato de pílula na aba aberta.
 function EmDiaTabBar({ state, emitter, navigateToTab }: TabBarProps) {
   const insets = useSafeAreaInsets();
 

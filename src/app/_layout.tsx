@@ -16,6 +16,7 @@ import { colors } from '@/theme/theme';
 
 SplashScreen.preventAutoHideAsync();
 
+// Tela raiz do app: carrega as fontes, compartilha os dados entre as abas e define a navegação.
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     Inter_400Regular,

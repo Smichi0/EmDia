@@ -16,6 +16,7 @@ import { WaterCard } from '@/components/WaterCard';
 import { useEmDia } from '@/context/EmDiaContext';
 import { colors, fontFamily, radius, spacing } from '@/theme/theme';
 
+// Monta a data atual no formato curto em português (ex.: "Qui, 10 dez").
 function formatTodayLabel(): string {
   const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   const months = [

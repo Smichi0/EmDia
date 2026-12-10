@@ -1,3 +1,4 @@
+// Cores, espaçamentos, bordas e fontes usadas em todo o app para manter o mesmo visual.
 export const colors = {
   greenPrimary: '#1F7F76',
   greenLight: '#E8F3F1',

@@ -98,7 +98,7 @@ export function EmDiaProvider({ children }: { children: React.ReactNode }) {
           }
         }
       } catch {
-        // Fallback to initial prototype seed data when storage read fails.
+        // Se não conseguir ler o que estava salvo, mantém os dados iniciais de exemplo.
       } finally {
         if (mounted) {
           setIsReady(true);
@@ -112,16 +112,18 @@ export function EmDiaProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // Salva a lista atual de água e remédios no aparelho para não perder ao fechar o app.
   const persistState = useCallback((nextWaterLogs: WaterLog[], nextMedicines: Medicine[]) => {
     const payload: PersistedState = {
       waterLogs: nextWaterLogs,
       medicines: nextMedicines,
     };
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(payload)).catch(() => {
-      // Ignore transient storage write errors so UI updates remain responsive offline.
+      // Se der erro ao salvar no aparelho, o app continua funcionando normalmente na tela.
     });
   }, []);
 
+  // Adiciona um novo registro de água no topo da lista (mais recente primeiro).
   const addWater = useCallback(
     (amountMl: number) => {
       const newEntry: WaterLog = {
@@ -138,6 +140,7 @@ export function EmDiaProvider({ children }: { children: React.ReactNode }) {
     [medicines, persistState]
   );
 
+  // Marca o remédio escolhido como tomado sem apagar ele da lista.
   const markMedicineTaken = useCallback(
     (id: string) => {
       setMedicines((prev) => {
@@ -149,6 +152,7 @@ export function EmDiaProvider({ children }: { children: React.ReactNode }) {
     [persistState, waterLogs]
   );
 
+  // Cria um novo remédio e já coloca a lista em ordem de horário.
   const addMedicine = useCallback(
     (input: NewMedicineInput) => {
       const newMed: Medicine = {
@@ -167,6 +171,7 @@ export function EmDiaProvider({ children }: { children: React.ReactNode }) {
     [persistState, waterLogs]
   );
 
+  // Limpa os registros de água de hoje e volta todos os remédios para pendente.
   const resetDay = useCallback(() => {
     const emptyLogs: WaterLog[] = [];
     setWaterLogs(emptyLogs);
